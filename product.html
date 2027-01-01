@@ -353,7 +353,8 @@ async function loadDetails() {
 
     renderSimilarProducts(products, currentProduct);
     
-    syncPriceWithImage(currentProduct.images[0]);
+    // Pass initial auto-selected variant (if non-combo) so initial price matches selected option
+    syncPriceWithImage(currentProduct.images[0], !isCombo ? selectedVariant.color : null);
 
     try {
         if (typeof fbq === 'function') {
@@ -377,24 +378,23 @@ window.addEventListener('pageshow', function(event) {
 });
 
 
-function syncPriceWithImage(imgUrl) {
+function syncPriceWithImage(imgUrl, explicitVariant = null) {
     if (!currentProduct) return;
     
-    if (currentProduct.colors) {
-        const matchedColor = currentProduct.colors.find(c => c.img === imgUrl);
-        if (matchedColor && matchedColor.price) {
-            currentProduct.price = matchedColor.price;
-        } else {
-            currentProduct.price = basePrice;
-        }
+    const matchedColor = explicitVariant || (currentProduct.colors ? currentProduct.colors.find(c => c.img === imgUrl) : null);
+    if (matchedColor && matchedColor.price) {
+        currentProduct.price = matchedColor.price;
+    } else {
+        currentProduct.price = basePrice;
     }
     
     let discountHtml = "";
     let oldPriceHtml = "";
     let currentPricePrefix = "";
-
+    const hasVariantPriceDiff = (basePrice > 0 && currentProduct.price !== basePrice);
+    
     // --- SMART DISCOUNT PSYCHOLOGY MATH ---
-    if (currentProduct.original_price && currentProduct.original_price > currentProduct.price) {
+    if (!hasVariantPriceDiff && currentProduct.original_price && currentProduct.original_price > currentProduct.price) {
         const diff = currentProduct.original_price - currentProduct.price;
         const percentOff = Math.round((diff / currentProduct.original_price) * 100);
         
@@ -543,14 +543,17 @@ function updateImageFromSwipe() {
     }
     syncPriceWithImage(newSrc);
 }
+
 function selectColor(el, index) {
     document.querySelectorAll('.color-option').forEach(c => c.classList.remove('selected'));
     el.classList.add('selected');
     selectedVariant.color = currentProduct.colors[index];
     document.getElementById('main-img').src = currentProduct.colors[index].img;
     document.getElementById('main-img-bg').src = currentProduct.colors[index].img;
-    syncPriceWithImage(currentProduct.colors[index].img);
+    syncPriceWithImage(currentProduct.colors[index].img, selectedVariant.color);
 }
+
+
 function selectSize(el, size) {
     document.querySelectorAll('.size-option').forEach(s => s.classList.remove('selected'));
     el.classList.add('selected');
@@ -566,7 +569,7 @@ function selectComboColor(el, colorIndex, itemIndex) {
         currentProduct.colors[colorIndex];
     if (!chosenColor) return;
     comboSelections[itemIndex].color = chosenColor;
-    syncPriceWithImage(chosenColor.img);
+    syncPriceWithImage(chosenColor.img, chosenColor);
 }
 
 function selectComboSize(el, sizeStr, itemIndex) {
@@ -626,9 +629,25 @@ function renderSimilarProducts(allProds, currProd) {
     let leftColHtml = ''; let rightColHtml = '';
     
     similar.forEach((p, index) => {
+        const variantPrices = (p.colors || []).map(c => c.price).filter(pr => pr && pr > 0);
+        let priceDisplayText = `BDT ${p.price}`;
+        let isPriceRange = false;
+
+        if (variantPrices.length > 0) {
+            const allPrices = p.price > 0 ? [p.price, ...variantPrices] : variantPrices;
+            const minP = Math.min(...allPrices);
+            const maxP = Math.max(...allPrices);
+            if (minP < maxP) {
+                priceDisplayText = `BDT ${minP} - ${maxP}`;
+                isPriceRange = true;
+            } else {
+                priceDisplayText = `BDT ${minP}`;
+            }
+        }
+
         // --- SMART DISCOUNT PSYCHOLOGY MATH ---
         let discountHtml = "";
-        if (p.original_price && p.original_price > p.price) {
+        if (!isPriceRange && p.original_price && p.original_price > p.price) {
             const diff = p.original_price - p.price;
             const percentOff = Math.round((diff / p.original_price) * 100);
             
@@ -646,9 +665,9 @@ function renderSimilarProducts(allProds, currProd) {
         let subTitle = p.type || "Fashion";
         if (p.sub_type) subTitle += ` - ${p.sub_type}`;
 
-        const priceRowContent = p.original_price 
-            ? `<span class="p-old-price">BDT ${p.original_price}</span><span class="p-price">BDT ${p.price}</span>${discountHtml}`
-            : `<span class="p-price">BDT ${p.price}</span>${discountHtml}`;
+        const priceRowContent = (!isPriceRange && p.original_price)
+            ? `<span class="p-old-price">BDT ${p.original_price}</span><span class="p-price">${priceDisplayText}</span>${discountHtml}`
+            : `<span class="p-price">${priceDisplayText}</span>${discountHtml}`;
 
         const cardHtml = `
             <a href="product.html?id=${p.id}" class="product-card">

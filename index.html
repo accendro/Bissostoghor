@@ -516,13 +516,29 @@ function renderGrid(productsToDraw, append = false) {
         const globalIndex = renderedCount + index;
         const lazyAttr = globalIndex < 4 ? 'loading="eager"' : 'loading="lazy"';
         
+        // Check if product has multiple variant prices (e.g., 1kg=700, 500g=370, 250g=200 -> BDT 200 - 700)
+        const variantPrices = (p.colors || []).map(c => c.price).filter(pr => pr && pr > 0);
+        let priceDisplayText = `BDT ${p.price}`;
+        let isPriceRange = false;
+        
+        if (variantPrices.length > 0) {
+            const allPrices = p.price > 0 ? [p.price, ...variantPrices] : variantPrices;
+            const minP = Math.min(...allPrices);
+            const maxP = Math.max(...allPrices);
+            if (minP < maxP) {
+                priceDisplayText = `BDT ${minP} - ${maxP}`;
+                isPriceRange = true;
+            } else {
+                priceDisplayText = `BDT ${minP}`;
+            }
+        }
+        
         // --- SMART DISCOUNT PSYCHOLOGY MATH ---
         let discountHtml = "";
-        if (p.original_price && p.original_price > p.price) {
+        if (!isPriceRange && p.original_price && p.original_price > p.price) {
             const diff = p.original_price - p.price;
             const percentOff = Math.round((diff / p.original_price) * 100);
             
-            // Logic: High % always looks good, flat 100+ BDT looks huge, fallback to 5%+ or tiny flat amounts
             if (percentOff >= 15) {
                 discountHtml = `<span class="p-discount">(${percentOff}% OFF)</span>`;
             } else if (diff >= 100) {
@@ -536,11 +552,11 @@ function renderGrid(productsToDraw, append = false) {
         
         let subTitle = p.type || "Fashion";
         if (p.sub_type) subTitle += ` - ${p.sub_type}`;
-
-        const priceRowContent = p.original_price 
-            ? `<span class="p-old-price">BDT ${p.original_price}</span><span class="p-price">BDT ${p.price}</span>${discountHtml}`
-            : `<span class="p-price">BDT ${p.price}</span>${discountHtml}`;
-
+        
+        const priceRowContent = (!isPriceRange && p.original_price) ?
+            `<span class="p-old-price">BDT ${p.original_price}</span><span class="p-price">${priceDisplayText}</span>${discountHtml}` :
+            `<span class="p-price">${priceDisplayText}</span>${discountHtml}`;
+        
         const cardHtml = `
             <a href="product.html?id=${p.id}" class="product-card">
                 <div class="image-wrapper">
