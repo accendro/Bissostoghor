@@ -8,51 +8,7 @@
     
 
 <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-
-    <!-- AUTO-INJECTED META PIXEL -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    (function() {
-      var amData = {};
-      try {
-        var sp = 'BisostoGhar_';
-        var rawPhone = localStorage.getItem(sp + 'order_phone') || localStorage.getItem(sp + 'saved_phone') || '';
-        var rawName = localStorage.getItem(sp + 'order_name') || localStorage.getItem(sp + 'saved_name') || '';
-        var cleanPhone = String(rawPhone).replace(/[^0-9]/g, '');
-        if (cleanPhone.length === 11 && cleanPhone.indexOf('01') === 0) {
-          cleanPhone = '88' + cleanPhone;
-        }
-        if (cleanPhone.length >= 11) {
-          amData.ph = cleanPhone;
-        }
-        var cleanName = String(rawName).trim().toLowerCase().replace(/\s+/g, ' ');
-        if (cleanName) {
-          var parts = cleanName.split(' ');
-          if (parts[0]) amData.fn = parts[0];
-          if (parts.length > 1) amData.ln = parts.slice(1).join('');
-        }
-      } catch (e) {}
-      if (amData.ph || amData.fn) {
-        amData.country = 'bd';
-        window.__metaAmInitialized = true;
-        fbq('init', '30967517669514748', amData);
-      } else {
-        window.__metaAmInitialized = false;
-        fbq('init', '30967517669514748');
-      }
-    })();
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=30967517669514748&ev=PageView&noscript=1"/></noscript>
-    <!-- END AUTO-INJECTED META PIXEL -->
-    </head>
+</head>
 <body>
 
     <!-- Sidebar -->
@@ -179,11 +135,19 @@ function toggleSortBar(show) {
 function renderSidebarMenu() {
     let typesMap = {};
     allProducts.forEach(p => {
-        if (p.type) {
-            if (!typesMap[p.type]) typesMap[p.type] = new Set();
-            if (p.sub_type) typesMap[p.type].add(p.sub_type);
+        const cleanType = p.type ? String(p.type).trim() : '';
+        const cleanSub = p.sub_type ? String(p.sub_type).trim() : '';
+        if (cleanType) {
+            if (!typesMap[cleanType]) typesMap[cleanType] = new Set();
+            if (cleanSub) typesMap[cleanType].add(cleanSub);
         }
     });
+    
+    const escAttr = (s) => String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     
     const sidebar = document.getElementById('sidebar');
     sidebar.style.display = 'flex';
@@ -201,20 +165,19 @@ function renderSidebarMenu() {
     for (const [type, subTypes] of Object.entries(typesMap)) {
         html += `
         <div class="menu-category" style="display:flex; justify-content:space-between; align-items:center;">
-            <span onclick="filterByType('${type}', null, this.parentElement)" style="flex-grow:1;">${type}</span>
+            <span data-type="${escAttr(type)}" onclick="filterByType(this.dataset.type, null, this.parentElement)" style="flex-grow:1;">${type}</span>
             <i class="ri-arrow-down-s-line" onclick="this.parentElement.classList.toggle('open')" style="padding:10px; margin:-10px;"></i>
         </div>
         <div class="sub-menu">`;
-        subTypes.forEach(sub => { html += `<p onclick="filterByType('${type}', '${sub}', this)">${sub}</p>`; });
+        subTypes.forEach(sub => {
+            html += `<p data-type="${escAttr(type)}" data-sub="${escAttr(sub)}" onclick="filterByType(this.dataset.type, this.dataset.sub, this)">${sub}</p>`;
+        });
         html += `</div>`;
     }
     
-    html += `</div>`; // Close scrollable div
+    html += `</div>`;
     
-    // --- DYNAMIC MINIMALIST ICONS FROM GLOBAL.JS ---
     let socialHtml = '';
-    
-    // Logic: Only add the anchor tag if the link is not empty in global.js
     if (typeof LINK_FACEBOOK !== 'undefined' && LINK_FACEBOOK) {
         socialHtml += `<a href="${LINK_FACEBOOK}" target="_blank" style="color:#666; text-decoration:none;"><i class="ri-facebook-circle-line" style="font-size:18px; vertical-align:middle;"></i></a>`;
     }
@@ -346,16 +309,25 @@ function resetHomeView() {
 function filterByType(type, subType = null, clickedElement = null, isFromSidebar = true) {
     document.querySelectorAll('.menu-category, .menu-category span, .sub-menu p').forEach(el => el.classList.remove('active-cat'));
     
-    // --- NEW: AUTO-FIND SIDEBAR HIGHLIGHT (If loaded from URL) ---
+    const targetType = type ? String(type).trim() : 'All';
+    const targetSub = subType ? String(subType).trim() : null;
+    const isAllProductsReset = (targetType === 'All' && !targetSub);
+    
     if (!clickedElement) {
-        if (type === 'All') {
+        if (isAllProductsReset) {
             clickedElement = document.getElementById('cat-all');
         } else {
             const elements = document.querySelectorAll('.menu-category span, .sub-menu p');
             elements.forEach(el => {
-                if (el.innerText.trim() === (subType || type)) {
+                const elType = el.dataset.type ? el.dataset.type.trim() : '';
+                const elSub = el.dataset.sub ? el.dataset.sub.trim() : '';
+                const matches = targetSub ?
+                    (elType === targetType && elSub === targetSub) :
+                    (elType === targetType && !elSub);
+                
+                if (matches) {
                     clickedElement = el;
-                    if (subType) {
+                    if (targetSub) {
                         const parentCat = el.parentElement.previousElementSibling;
                         if (parentCat) parentCat.classList.add('open');
                     }
@@ -366,34 +338,42 @@ function filterByType(type, subType = null, clickedElement = null, isFromSidebar
     
     if (clickedElement) {
         clickedElement.classList.add('active-cat');
-        if (type !== 'All' && !subType && clickedElement.classList.contains('menu-category')) {
+        if (clickedElement.id !== 'cat-all' && !targetSub && clickedElement.classList.contains('menu-category')) {
             clickedElement.classList.add('open');
         }
     }
     
     const breadcrumbContainer = document.getElementById('breadcrumb-container');
     
-    // --- NEW: UPDATE URL FOR SHARING ---
-    const url = new URL(window.location);
-    if (type === 'All') {
-        url.searchParams.delete('type');
-        url.searchParams.delete('subtype');
-    } else {
-        url.searchParams.set('type', type);
-        if (subType) url.searchParams.set('subtype', subType);
-        else url.searchParams.delete('subtype');
+    try {
+        const url = new URL(window.location);
+        if (isAllProductsReset) {
+            url.searchParams.delete('type');
+            url.searchParams.delete('subtype');
+        } else {
+            url.searchParams.set('type', targetType);
+            if (targetSub) url.searchParams.set('subtype', targetSub);
+            else url.searchParams.delete('subtype');
+        }
+        url.searchParams.delete('search');
+        window.history.pushState({}, '', url);
+    } catch (err) {
+        console.warn("URL state update skipped:", err);
     }
-    url.searchParams.delete('search'); // Clear search param if category is clicked
-    window.history.pushState({}, '', url);
     
-    // Filter the products & Build Breadcrumb
-    if (type === 'All') {
+    const escAttr = (s) => String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    
+    if (isAllProductsReset) {
         currentProducts = [...allProducts];
         baseFilteredProducts = [...allProducts];
         toggleSortBar(false);
         if (breadcrumbContainer) breadcrumbContainer.style.display = 'none';
-    } else if (subType) {
-        currentProducts = allProducts.filter(p => p.type === type && p.sub_type === subType);
+    } else if (targetSub) {
+        currentProducts = allProducts.filter(p => String(p.type || '').trim() === targetType && String(p.sub_type || '').trim() === targetSub);
         baseFilteredProducts = [...currentProducts];
         toggleSortBar(true);
         
@@ -402,13 +382,13 @@ function filterByType(type, subType = null, clickedElement = null, isFromSidebar
             breadcrumbContainer.innerHTML = `
                 <i class="ri-home-5-line" style="cursor:pointer; font-size:16px; color:var(--primary);" onclick="resetHomeView()"></i>
                 <i class="ri-arrow-right-s-line" style="color:#aaa;"></i>
-                <span style="cursor:pointer; color:#666;" onclick="filterByType('${type}', null, null, false)">${type}</span>
+                <span data-type="${escAttr(targetType)}" style="cursor:pointer; color:#666;" onclick="filterByType(this.dataset.type, null, null, false)">${targetType}</span>
                 <i class="ri-arrow-right-s-line" style="color:#aaa;"></i>
-                <span style="font-weight:bold; color:var(--primary);">${subType}</span>
+                <span style="font-weight:bold; color:var(--primary);">${targetSub}</span>
             `;
         }
     } else {
-        currentProducts = allProducts.filter(p => p.type === type);
+        currentProducts = allProducts.filter(p => String(p.type || '').trim() === targetType);
         baseFilteredProducts = [...currentProducts];
         toggleSortBar(true);
         
@@ -417,7 +397,7 @@ function filterByType(type, subType = null, clickedElement = null, isFromSidebar
             breadcrumbContainer.innerHTML = `
                 <i class="ri-home-5-line" style="cursor:pointer; font-size:16px; color:var(--primary);" onclick="resetHomeView()"></i>
                 <i class="ri-arrow-right-s-line" style="color:#aaa;"></i>
-                <span style="font-weight:bold; color:var(--primary);">${type}</span>
+                <span style="font-weight:bold; color:var(--primary);">${targetType}</span>
             `;
         }
     }
