@@ -3,8 +3,19 @@
     "id": "Banner_010127_1228_UKO",
     "in_stock": true,
     "name": "Tctct",
+    "price": "",
+    "original_price": "",
+    "sold": "",
+    "show_sold": false,
     "type": "Banner",
-    "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785000444_7eic.webp"
+    "sub_type": "",
+    "tags": "",
+    "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785000444_7eic.webp",
+    "description": "",
+    "colors": "",
+    "sizes": "",
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXAX_010127_1234_IH0",
@@ -13,16 +24,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মধু",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785209814_mw5b.webp",
     "description": "***সরিষা ফুলের মধুর উপকারিতা 🍯***\n\n১. ঠান্ডা, কাশি, সর্দি, গলা ব্যথা কমায়\n২. শরীরে শক্তি বাড়ায়, দুর্বল লাগে না\n৩. পেট ভালো রাখে, গ্যাস আর বদহজম কমায়\n৪. রাতে ভালো ঘুম হয়\n৫. বাচ্চা আর বয়স্কদের জন্য অনেক উপকারী\n৬. ত্বক ভালো রাখে, মুখে উজ্জ্বলতা আনে\n৭. শীতকালে শরীর গরম রাখে\n\n***আমাদের মধুর ভালো দিক ✅***\n\n- ১০০% খাঁটি, কোনো ভেজাল নাই\n- কোনো চিনি বা কেমিক্যাল মেশানো নাই\n- সরাসরি মৌ-খামার থেকে সংগ্রহ করা\n- শীতকালে জমে যাওয়া মানেই আসল মধু\n- পরিষ্কার বোতলে প্যাকেট করা\n- সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, মাল হাতে পেয়ে টাকা দিবেন",
     "colors": "১ কেজি|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785209814_mw5b.webp|700, ৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785209814_mw5b.webp|370, ২৫০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785209814_mw5b.webp|200",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXAX_010127_1235_TKF",
@@ -31,16 +42,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মধু",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785272408_q3kr.webp",
     "description": "***হানি নাটস 🍯🥜***\nমধু + বাদাম একসাথে, শক্তির পাওয়ারফুল খাবার!\n\n*উপকারিতা:*\n১. শরীরে অনেক শক্তি দেয়, সারাদিন ক্লান্ত লাগে না\n২. মাথা ভালো রাখে, মনে রাখার শক্তি বাড়ায়\n৩. হাড় আর শরীর শক্ত করে\n৪. রোগ প্রতিরোধ ক্ষমতা বাড়ায়\n৫. বাচ্চাদের মেধা বাড়াতে সাহায্য করে\n৬. যাদের শরীর দুর্বল, তাদের জন্য খুব ভালো\n৭. ঘুম ভালো হয়\n\n***এইটার ভিতরে কি কি আছে?***\nকাজু বাদাম, কাঠ বাদাম, পেস্তা বাদাম, আখরোট, কিসমিস, খেজুর আর খাঁটি মধু\n\n***আমাদের হানি নাটসের ভালো দিক ✅***\n- ১০০% খাঁটি মধু দিয়ে বানানো\n- কোনো চিনি বা ভেজাল নাই\n- প্রতিদিন তাজা বানানো হয়\n- কাঁচের বয়ামে পরিষ্কারভাবে প্যাকেট করা\n- সারা বাংলাদেশে ক্যাশ অন ডেলিভারি\n\nখাওয়ার নিয়ম: সকালে ২ চামচ, অথবা বিকালে নাস্তা হিসাবে খাইতে পারেন।",
     "colors": "৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785272408_q3kr.webp|550, ২৫০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798785272408_q3kr.webp|300",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXAX_020127_1231_4P2",
@@ -49,16 +60,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মধু",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871530661_v2iw.webp",
     "description": "- কালোজিরা + রসুন + মধু + জাফরান 🍯\n- এক বোয়ামে প্রকৃতির সব শক্তি!\n\n- প্রতিদিন সকালে ১ চামচ - ঠান্ডা, কাশি, গ্যাস, দুর্বলতা আর রোগ প্রতিরোধ ক্ষমতার জন্য সেরা সঙ্গী।\n- ১০০% খাঁটি, ১০০% প্রাকৃতিক।\n\n*-লোআম - SWEET BLACK SEED*\n\n- শরীরের জন্য ছোট্ট একটা বড় ঔষধ 🖤\n- লোআম Sweet Black Seed - কালোজিরা, মধু, রসুন আর জাফরানের ম্যাজিক!",
     "colors": "৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871530661_v2iw.webp|600",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXAX_020127_1230_WPU",
@@ -67,16 +78,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মধু",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871444868_ser3.webp",
     "description": "পাহাড়ি ফুলের মধু \n*উপকারিতা:*\n\n*১. সর্দি-কাশি আর অ্যালার্জিতে সবচেয়ে ভালো:*\nপাহাড়ি মধু একটু ঝাঁঝালো হয়। ঠান্ডা, কাশি, গলা ব্যথা, নাক বন্ধতে এইটা সুন্দরবনের মধুর চাইতে তাড়াতাড়ি কাজ করে।\n\n*২. ব্যথা আর বাতে:*\nশরীরে ব্যথা, হাঁটু ব্যথা, বাতের ব্যথায় গরম পানিতে মধু মিশিয়ে খাইলে আরাম দেয়।\n\n*৩. পেটের সমস্যায়:*\nগ্যাস, বদহজম, পেটে জীবাণু থাকলে পাহাড়ি মধু পেট পরিষ্কার রাখে।\n\n*৪. রোগ প্রতিরোধ ক্ষমতা:*\nপাহাড়ি এলাকার ফুলে ভিটামিন আর মিনারেল বেশি থাকে। তাই রোজ ১ চামচ খাইলে সহজে জ্বর-ঠান্ডা লাগে না।\n\n*৫. দুর্বলতা আর ঘুমে:*\nশরীর দুর্বল, মাথা ঘোরে, ঘুম হয় না - এইগুলায় ভালো কাজ করে।\n\n*৬. ক্ষত আর চামড়ায়:*\nকেটে গেলে, পুড়ে গেলে পাহাড়ি মধু লাগাইলে তাড়াতাড়ি শুকায় আর দাগ কম পড়ে।",
     "colors": "১ কেজি|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871444868_ser3.webp|999, ৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871444868_ser3.webp|510, ২৫০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871444868_ser3.webp|260",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXAX_020127_1234_IOV",
@@ -85,16 +96,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মসলা",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871806645_kor9.webp",
     "description": "*দেশি কালো-রসুন / Black Garlic* - \n\nসাদা রসুনের চাইতে এইটায় গুণ ২ গুণ বেশি, আর ঝাঁঝ-গন্ধ একদম নাই। খাইতে মিষ্টি মিষ্টি লাগে।\n\n*উপকারিতা:*\n\n*১. রোগ প্রতিরোধ ক্ষমতা বাড়ায়:*\nশরীরের রোগের সাথে লড়ার শক্তি অনেক বাড়ায়। সহজে ঠান্ডা-জ্বর লাগে না।\n\n*২. হার্টের জন্য সেরা:*\nরক্তে খারাপ কোলেস্টেরল কমায়, রক্ত পরিষ্কার রাখে। হার্ট ব্লক হওয়ার ভয় কমায়।\n\n*৩. প্রেসার নিয়ন্ত্রণে রাখে:*\nহাই প্রেসার যাদের আছে, তাদের জন্য অনেক উপকারী।\n\n*৪. হজম শক্তি বাড়ায়:*\nপেট ফাঁপা, গ্যাস, বদহজম কমায়। খাবার তাড়াতাড়ি হজম হয়।\n\n*৫. শরীরের ব্যথা আর দুর্বলতায়:*\nহাঁটু ব্যথা, শরীর ম্যাজম্যাজ করা, ক্লান্ত লাগায় কাজ করে। শরীরে এনার্জি দেয়।\n\n*৬. অ্যান্টিঅক্সিডেন্টে ভরা:*\nচামড়া ভালো রাখে, বয়সের ছাপ কমায়, ক্যান্সার প্রতিরোধে সাহায্য করে বলে ধরা হয়।\n\n*৭. ডায়াবেটিসে:*\nরক্তে সুগার নিয়ন্ত্রণে রাখতে সাহায্য করে।",
     "colors": "১ কেজি|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871806645_kor9.webp|499",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXAX_020127_1227_1GV",
@@ -103,16 +114,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মধু",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871311611_fcyh.webp",
     "description": "সুন্দরবনের ফুলের মধু অনেক ভালো জিনিস, এইটা খাঁটি মধুর মধ্যে সেরা ধরা হয়। কারণ এইটা সুন্দরবনের বিভিন্ন ফুল - গরান, গেওয়া, খলসি ফুল থেকে মৌমাছি বানায়।\n\n*উপকারিতা:*\n\n*১. সর্দি-কাশি আর গলায়:*\nঠান্ডা লাগলে, কাশি হইলে গরম পানি + লেবু + মধু খাইলে অনেক আরাম দেয়।\n\n*২. রোগ প্রতিরোধ ক্ষমতা বাড়ায়:*\nরোজ সকালে ১ চামচ খাইলে শরীরের রোগের সাথে লড়ার শক্তি বাড়ে।\n\n*৩. হজম ভালো করে:*\nপেট ফাঁপা, গ্যাস, বদহজমে কাজ করে।\n\n*৪. শরীরে শক্তি দেয়:*\nদুর্বল লাগলে, ক্লান্ত লাগলে সাথে সাথে এনার্জি দেয়। চিনির মতো ক্ষতি করে না।\n\n*৫. ঘুম ভালো হয়:*\nরাতে ঘুমের আগে গরম দুধের সাথে ১ চামচ মধু খাইলে ঘুম ভালো হয়।\n\n*৬. ত্বকের জন্য:*\nমুখে মধু লাগাইলে মুখ নরম হয়, ব্রণ কমে। ক্ষত তাড়াতাড়ি শুকায়।\n\n*৭. হার্ট আর রক্তের জন্য:*\nরক্ত পরিষ্কার রাখতে সাহায্য করে।\n\n*সাবধান:*\n- ১ বছরের নিচের বাচ্চাকে মধু দেওয়া যাবে না\n- ডায়াবেটিস থাকলে ডাক্তারকে জিজ্ঞেস করে খাইতে হবে\n- বেশি খাইলে পেট খারাপ হতে পারে, দিনে ১-২ চামচই যথেষ্ট",
     "colors": "১ কেজি|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871311611_fcyh.webp|1350, ৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871311611_fcyh.webp|690, ২৫০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798871311611_fcyh.webp|350",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXXX_010127_1935_MBZ",
@@ -121,16 +132,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মসলা",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810352615_lpt6.webp",
     "description": "",
     "colors": "১ কেজি|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810352615_lpt6.webp|599, ৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810352615_lpt6.webp|310, ২৫০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810352615_lpt6.webp|165",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXAX_020127_2009_HBE",
@@ -139,16 +150,16 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মসলা",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798899050383_qwcr.webp",
     "description": "*খালি মসলা না, এইটা ঔষধ! 🧡*\n\nপ্রতিদিনের রান্নায় এক চিমটি জিরার গুঁড়া -\n\n✅ হজম শক্তি বাড়ায়, গ্যাস-পেট ফাঁপা কমায়\n✅ ওজন কমাতে সাহায্য করে\n✅ রক্তে সুগার নিয়ন্ত্রণে রাখে\n✅ রোগ প্রতিরোধ ক্ষমতা বাড়ায়\n✅ ঠান্ডা-কাশিতে আরাম দেয়\n\nভাজা জিরার আসল ঘ্রাণ আর স্বাদ - একবার খাইলে বুঝবা পার্থক্য!\n\n*১০০% খাঁটি, ভেজালমুক্ত জিরার গুঁড়া*\nঅর্ডার করতে ইনবক্স করুন 📩\n\nরান্নার স্বাদ বাড়য়, পেট ভালো রাখে - খাঁটি ভাজা জিরার গুঁড়া! অর্ডার করতে মেসেজ করুন।",
     "colors": "১ কেজি|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798899050383_qwcr.webp|570, ৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798899050383_qwcr.webp|295, ২৫০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798899050383_qwcr.webp|165",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   },
   {
     "id": "XXXX_010127_1933_PJH",
@@ -157,15 +168,15 @@
     "price": "",
     "original_price": "",
     "sold": "",
-    "show_sold": "FALSE",
+    "show_sold": true,
     "type": "All",
     "sub_type": "মসলা",
     "tags": "",
-    "keywords": "",
     "images": "https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810360603_w5wq.webp",
     "description": "",
     "colors": "১ কেজি|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810360603_w5wq.webp|699, ৫০০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810360603_w5wq.webp|360, ২৫০ গ্রাম|https://cdn.jsdelivr.net/gh/accendro/Bissostoghor@main/Images/products/img_1798810360603_w5wq.webp|165",
     "sizes": "",
-    "delivery_days": ""
+    "delivery_days": "",
+    "keywords": ""
   }
 ]
